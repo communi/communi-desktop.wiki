@@ -1,6 +1,7 @@
 ## Introduction
 
-[ZNC](http://znc.in) is a an advanced IRC bouncer that keeps you online 24/7.
+[ZNC](http://znc.in) is a an advanced IRC bouncer that is designed to run in a
+shell box and keep you online 24/7.
 
 This page summarizes the Communi way of configuring ZNC for ultimate IRC experience:
 - no repetitive buffer playback

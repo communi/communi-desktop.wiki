@@ -65,14 +65,32 @@ channels and queries:
 
 See also [wiki.znc.in/Query_buffers](http://wiki.znc.in/Query_buffers).
 
-## Playback
+## Modules
 
-Communi has built-in support for the [playback module](http://wiki.znc.in/Playback):
+An external [playback](http://wiki.znc.in/Playback) module provides non-repetitive
+playback buffer and lets Communi clear appropriate buffers when queries are closed:
 
     git clone git://github.com/jpnurmi/znc-playback.git
     ~/znc/bin/znc-buildmod playback.cpp
     mv playback.so ~/.znc/modules/
 
     /msg *status loadmod playback
+
+An external [privmsg](http://wiki.znc.in/Privmsg) module echoes your own sent
+private messages to other connected clients, so you can see the full discussion
+when connected from multiple devices at the same time:
+
+    git clone git://github.com/kylef/znc-contrib.git
+    ~/znc/bin/znc-buildmod privmsg.cpp
+    mv privmsg.so ~/.znc/modules/
+
+    /msg *status loadmod privmsg
+
+The built-in [buffextras](http://wiki.znc.in/Buffextras) module stores channel
+events such as joins and parts to the playback buffer so that you can see full
+channel history. The buffextras module stores these messages as PRIVMSGs, but
+Communi parses and visualizes them as appropriate:
+
+    /msg *status loadmod buffextras
 
 See also [wiki.znc.in/Compiling_modules](http://wiki.znc.in/Compiling_modules).

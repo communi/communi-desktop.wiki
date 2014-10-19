@@ -68,6 +68,8 @@ See also [wiki.znc.in/Query_buffers](http://wiki.znc.in/Query_buffers).
 
 ## Modules
 
+#### Playback
+
 An external [playback](http://wiki.znc.in/Playback) module provides non-repetitive
 playback buffer and lets Communi clear appropriate buffers when queries are closed:
 
@@ -76,6 +78,8 @@ playback buffer and lets Communi clear appropriate buffers when queries are clos
     mv playback.so ~/.znc/modules/
 
     /msg *status loadmod playback
+
+#### Privmsg
 
 An external [privmsg](http://wiki.znc.in/Privmsg) module echoes your own sent
 private messages to other connected clients, so you can see the full discussion
@@ -86,6 +90,8 @@ when connected from multiple devices at the same time:
     mv privmsg.so ~/.znc/modules/
 
     /msg *status loadmod privmsg
+
+#### Buffextras
 
 The built-in [buffextras](http://wiki.znc.in/Buffextras) module stores channel
 events such as joins and parts to the playback buffer so that you can see full

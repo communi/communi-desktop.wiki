@@ -79,18 +79,6 @@ playback buffer and lets Communi clear appropriate buffers when queries are clos
 
     /msg *status loadmod playback
 
-#### Privmsg
-
-An external [privmsg](http://wiki.znc.in/Privmsg) module echoes your own sent
-private messages to other connected clients, so you can see the full discussion
-when connected from multiple devices at the same time:
-
-    git clone git://github.com/kylef/znc-contrib.git
-    ~/znc/bin/znc-buildmod privmsg.cpp
-    mv privmsg.so ~/.znc/modules/
-
-    /msg *status loadmod privmsg
-
 #### Buffextras
 
 The built-in [buffextras](http://wiki.znc.in/Buffextras) module stores channel

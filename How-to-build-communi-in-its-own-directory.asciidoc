@@ -1,0 +1,30 @@
+Assuming that `qmake -v` prints the desired version of qmake. Otherwise use the
+full path. Or if you are using qt chooser:
+
+ export QT_SELECT=5
+
+To build the libcommuni module has a configure script:
+
+ ./configure -prefix $HOME/local/communi
+
+Now, to compile communi-dekstop, tell it where to find libcommuni:
+
+ export QMAKEFEATURES=$HOME/local/communi/features
+
+Where to put it (I chose the same place where I put the library):
+
+ qmake -r "COMMUNI_INSTALL_PREFIX=$HOME/local/communi/"
+
+Compile:
+
+ make
+
+Install:
+
+ make install
+
+And run:
+
+ export LD_LIBRARY_PATH=$HOME/local/communi/lib/
+ $HOME/local/communi/bin/communi
+

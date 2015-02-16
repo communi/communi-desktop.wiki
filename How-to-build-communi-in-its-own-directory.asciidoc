@@ -2,17 +2,17 @@ Ensure you know where to find the proper version of Qt that you want to use, and
 
  export QT_SELECT=5
 
-Otherwise use the full path to your Qt. On Linux or Mac a typical path if you got Qt from http://qt.io[the Qt website] would be `$HOME/Qt/5.X/gcc_64/bin`. On Windows `C:` instead of `$HOME`.
+Otherwise use the full path to your Qt to find qmake. On Linux or Mac a typical path if you got Qt from http://qt.io[the Qt website] would be `$HOME/Qt/5.X/gcc_64/bin` (where $HOME is something like /home/youruser or /Users/youruser). On Windows `C:` is proposed by the installer instead of `$HOME`.
 
 To build the libcommuni module where you want, use the configure script:
 
  ./configure -prefix $HOME/local/communi
 
-Now, to compile communi-dekstop, tell it where to find libcommuni:
+Add `-qmake /path/to/qmake` if needed. Now, to compile communi-dekstop, tell it where to find libcommuni:
 
  export QMAKEFEATURES=$HOME/local/communi/features
 
-Where to install it (I chose the same place where I put the library):
+Now specify where to install it (here we choose the same directory where of the library):
 
  qmake -r "COMMUNI_INSTALL_PREFIX=$HOME/local/communi/"
 
@@ -29,4 +29,6 @@ And run:
  export LD_LIBRARY_PATH=$HOME/local/communi/lib/
  $HOME/local/communi/bin/communi
 
-This is a very clean installation method, since it requires no root privileges, and you don't affect files in the system. You have to fiddle a bit with the environment in order to run, though.
+On Mac OS X the line that sets LD_LIBRARY_PATH should not be needed.
+
+This is a very clean installation method, since it requires no root privileges, and you don't affect files in the system. You have to fiddle a bit with the environment in order to build and run, though.

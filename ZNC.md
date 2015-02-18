@@ -22,7 +22,7 @@ In a nutshell:
     ./autogen.sh
     mkdir build && cd build
     ../configure --prefix $HOME/znc
-    make
+    make -j$(nproc)
     make install
 
 See also [wiki.znc.in/Installation](http://wiki.znc.in/Installation).

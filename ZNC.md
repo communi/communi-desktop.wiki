@@ -9,8 +9,8 @@ This page summarizes the Communi way of configuring ZNC for ultimate IRC experie
 
 ## Download
 
-For the time being, the latest development version of ZNC is needed. Clone the
-repository on [GitHub](https://github.com/znc/znc):
+ZNC version 1.6.0 or later is needed. Download the [latest release](http://znc.in/releases/)
+or clone the repository hosted on [GitHub](https://github.com/znc/znc):
 
     git clone git://github.com/znc/znc.git
 
@@ -19,6 +19,7 @@ repository on [GitHub](https://github.com/znc/znc):
 In a nutshell:
 
     git submodule update --init --recursive
+    git checkout 1.6
     ./autogen.sh
     mkdir build && cd build
     ../configure --prefix $HOME/znc

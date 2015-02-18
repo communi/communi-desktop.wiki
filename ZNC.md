@@ -18,8 +18,10 @@ repository on [GitHub](https://github.com/znc/znc):
 
 In a nutshell:
 
+    git submodule update --init --recursive
     ./autogen.sh
-    ./configure --prefix $HOME/znc
+    mkdir build && cd build
+    ../configure --prefix $HOME/znc
     make
     make install
 
